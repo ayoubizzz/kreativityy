@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kreativityy — Premium PNG Sublimation Designs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --warm-white: #fff9f2;
+      --sage: #7a8c6e;
+      --sage-light: #a8b89a;
+      --terracotta: #c4714a;
+      --brown: #3d2b1f;
+      --brown-light: #6b4c3b;
+      --gold: #c9a96e;
+      --text: #2e1f14;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ---- NOISE TEXTURE OVERLAY ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, rgba(169,184,154,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* botanical decorative SVG */
+    .botanical {
+      position: absolute;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+    .botanical-1 { top: 5%; right: 8%; width: 320px; transform: rotate(15deg); }
+    .botanical-2 { bottom: 10%; left: 3%; width: 220px; transform: rotate(-20deg) scaleX(-1); }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      animation: fadeDown 0.9s ease both;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown);
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brown-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .hero-center {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 4rem 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--brown);
+      margin-bottom: 0.3em;
+      animation: fadeUp 0.9s 0.35s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      line-height: 1.75;
+      color: var(--brown-light);
+      max-width: 480px;
+      margin-top: 1.5rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.9s 0.5s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 0.85rem 2.4rem;
+      background: var(--terracotta);
+      color: var(--warm-white);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s;
+      animation: fadeUp 0.9s 0.65s ease both;
+    }
+    .hero-cta:hover { background: var(--brown); transform: translateY(-2px); }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 1rem;
+      animation: fadeUp 0.9s 0.8s ease both;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--sage);
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown-light);
+    }
+
+    .hero-badges span::before {
+      content: '✦ ';
+      color: var(--gold);
+    }
+
+    /* ---- DIVIDER ---- */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--sage-light), transparent);
+      margin: 0;
+    }
+
+    /* ---- FEATURES ---- */
+    .features {
+      padding: 6rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      background: var(--warm-white);
+    }
+
+    .feature {
+      padding: 2rem;
+      border-top: 1px solid rgba(122,140,110,0.25);
+      transition: border-color 0.3s;
+    }
+    .feature:hover { border-color: var(--terracotta); }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-text {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--brown-light);
+    }
+
+    /* ---- ABOUT ---- */
+    .about {
+      padding: 7rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--brown);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-title em { font-style: italic; color: var(--terracotta); }
+
+    .about-text {
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--brown-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 400px;
+      background: linear-gradient(135deg, rgba(169,184,154,0.15), rgba(196,113,74,0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-visual-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-weight: 300;
+      color: rgba(61,43,31,0.06);
+      line-height: 1;
+      text-align: center;
+      user-select: none;
+    }
+
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(122,140,110,0.2);
+    }
+
+    /* ---- CTA BAND ---- */
+    .cta-band {
+      background: var(--brown);
+      padding: 5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-band-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .cta-band-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+
+    .cta-band-title em { font-style: italic; color: var(--gold); }
+
+    .cta-band-btn {
+      display: inline-block;
+      padding: 0.9rem 2.8rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+    }
+    .cta-band-btn:hover { background: var(--gold); color: var(--brown); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--warm-white);
+      padding: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(122,140,110,0.2);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown);
+    }
+
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--terracotta); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--sage);
+    }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .hero { padding: 1.5rem; }
+      .nav-links { display: none; }
+      .features { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .about { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+      .about-visual { height: 220px; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem; }
+      .hero-badges { display: none; }
+      .cta-band { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botanical decorations -->
+  <svg class="botanical botanical-1" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 280 C100 280 20 200 40 120 C60 40 100 20 100 20 C100 20 140 40 160 120 C180 200 100 280 100 280Z" fill="#7a8c6e"/>
+    <path d="M100 20 L100 280" stroke="#7a8c6e" stroke-width="2"/>
+    <path d="M100 100 C100 100 60 80 50 50" stroke="#7a8c6e" stroke-width="1.5" fill="none"/>
+    <path d="M100 140 C100 140 140 120 155 90" stroke="#7a8c6e" stroke-width="1.5" fill="none"/>
+    <path d="M100 180 C100 180 65 165 55 140" stroke="#7a8c6e" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <svg class="botanical botanical-2" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 280 C100 280 20 200 40 120 C60 40 100 20 100 20 C100 20 140 40 160 120 C180 200 100 280 100 280Z" fill="#7a8c6e"/>
+    <path d="M100 20 L100 280" stroke="#7a8c6e" stroke-width="2"/>
+    <path d="M100 100 C100 100 60 80 50 50" stroke="#7a8c6e" stroke-width="1.5" fill="none"/>
+    <path d="M100 140 C100 140 140 120 155 90" stroke="#7a8c6e" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <!-- HERO -->
+  <section class="hero">
+    <nav>
+      <div class="nav-logo">Kreativityy</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="https://www.etsy.com/shop/Kreativityy" target="_blank">Shop</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <div class="hero-center">
+      <p class="hero-eyebrow">Premium Digital Downloads</p>
+      <h1 class="hero-title">
+        Designs that<br/>
+        <em>feel</em> handmade
+      </h1>
+      <p class="hero-subtitle">
+        Botanical PNG sublimation files for gobelets, t-shirts and mugs.
+        300 DPI, transparent background, instant download — commercial use included.
+      </p>
+      <a href="https://www.etsy.com/shop/Kreativityy" target="_blank" class="hero-cta">
+        Visit the Shop
+      </a>
+    </div>
+
+    <div class="hero-footer">
+      <p class="hero-tagline">Crafted with an obsessive eye for detail</p>
+      <div class="hero-badges">
+        <span>300 DPI</span>
+        <span>Instant Download</span>
+        <span>Commercial Use</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">🌿</div>
+      <h3 class="feature-title">Botanical Artistry</h3>
+      <p class="feature-text">Hand-crafted watercolor textures and antique botanical illustrations — not machine-generated. Every design is made to feel personal.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3 class="feature-title">Instant Download</h3>
+      <p class="feature-text">No waiting. Files are ready the moment your purchase is complete. PNG with transparent background, ready to drop into your workflow.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎨</div>
+      <h3 class="feature-title">Commercial License</h3>
+      <p class="feature-text">Use in your sublimation business, sell finished products, create gifts — full commercial rights included with every purchase.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div>
+      <p class="about-label">Our Story</p>
+      <h2 class="about-title">
+        We don't follow trends.<br/>
+        We <em>create</em> them.
+      </h2>
+      <p class="about-text">
+        Kreativityy was born from a simple belief — the people who matter most deserve something more beautiful than ordinary. The nurse working night shifts. The proud mother. The woman celebrating her country with elegance.
+      </p>
+      <p class="about-text">
+        Each PNG in our shop is designed with obsessive attention to detail: hand-crafted watercolor textures, antique botanical compositions, and organic layouts that feel like they came from a French countryside artist — not a machine.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="about-visual-inner">K</div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <p class="cta-band-label">Ready to create something beautiful?</p>
+    <h2 class="cta-band-title">Find your <em>perfect</em> design</h2>
+    <a href="https://www.etsy.com/shop/Kreativityy" target="_blank" class="cta-band-btn">
+      Browse the Collection
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Kreativityy</div>
+    <div class="footer-links">
+      <a href="https://www.etsy.com/shop/Kreativityy" target="_blank">Etsy Shop</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:ayoubseddiki132@gmail.com">Contact</a>
+    </div>
+    <p class="footer-copy">© 2026 Kreativityy. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
